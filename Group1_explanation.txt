@@ -1,0 +1,5 @@
+Warit Group 1
+
+New Feature: Connect Google Map — How I Implemented the Challenge
+
+I fixed the Flutter project so the Google Map can render in the web build. First, I confirmed the `google_maps_flutter` dependency was already in `pubspec.yaml`. In `lib/main.dart`, I refactored `MyHomePage` into a proper `StatefulWidget` by adding `createState`, creating a `_MyHomePageState` class, and defining a `GoogleMapController` plus a constant initial `LatLng`. I then wired `_onMapCreated` to store the controller and set up the `GoogleMap` widget with the initial camera position and zoom. For the web target, I added the Google Maps JavaScript API script tag (with the API key) in `web/index.html` so the JS library loads correctly. Finally, I ran `flutter doctor` and `flutter run -d chrome` to verify the app launches and the map loads (once a valid key is provided).
